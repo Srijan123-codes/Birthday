@@ -1,0 +1,97 @@
+/* ---------- Memory lane: swipeable polaroids ---------- */
+.gallery {
+  position: relative;
+  margin: 18px -18px 0;
+}
+
+/* string and fairy lights */
+.gallery::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background:
+    radial-gradient(circle, #fff3c4 0 3px, #ffcf6b66 4px, transparent 7px) 0 0 / 40px 8px,
+    linear-gradient(#ffffff55, #ffffff55) center / 100% 1px no-repeat;
+}
+
+.gallery-track {
+  position: relative;
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 18px 14% 30px;
+  scrollbar-width: none;
+}
+
+.gallery-track::-webkit-scrollbar {
+  display: none;
+}
+
+.polaroid {
+  position: relative;
+  flex: 0 0 100%;
+  margin: 0;
+  padding: 12px 12px 0;
+  scroll-snap-align: center;
+  background: #fff8ec;
+  color: #482a43;
+  border-radius: 6px;
+  box-shadow: 0 14px 30px #0006;
+  rotate: -2deg;
+  scale: .92;
+  transition: scale .3s;
+}
+
+.polaroid:nth-child(even) {
+  rotate: 2deg;
+}
+
+.polaroid.current {
+  scale: 1;
+}
+
+/* the clip holding each photo */
+.polaroid::before {
+  content: '';
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  width: 12px;
+  height: 28px;
+  margin-left: -6px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #d9a94f, #f6d58a, #c8953d);
+}
+
+.polaroid img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  background: linear-gradient(135deg, #d8b6cf, #f7d5bc);
+}
+
+.polaroid figcaption {
+  padding: 14px 4px 16px;
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+}
+
+button.dot {
+  padding: 0;
+  border: 0;
+}
+
+/* hidden until she has seen the second photo */
+#gallerynext {
+  visibility: hidden;
+}
+
+#gallerynext.show {
+  visibility: visible;
+  animation: fade .6s ease;
+}

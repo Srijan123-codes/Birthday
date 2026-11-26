@@ -1,0 +1,61 @@
+/* ---------- Cake baking screen ---------- */
+.cake-screen {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  max-width: 520px;
+  margin: auto;
+  z-index: 4;
+  overflow: hidden;
+  cursor: pointer;
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 90%, #6b2a44 0, transparent 55%),
+    radial-gradient(circle at 35% 30%, #43204f 0, transparent 60%),
+    #26102f;
+}
+
+.cake-screen canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.cake-heading,
+.cake-words {
+  position: absolute;
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 0 18px;
+}
+
+.cake-heading {
+  top: 16%;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.cake-words {
+  top: 74%;
+}
+
+.cake-wish {
+  min-height: 1.4em;
+  margin: 0 0 10px;
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  color: #ffc46b;
+}
+
+.cake-status {
+  display: block;
+  margin: 0 auto;
+  border: 0;
+  background: none;
+  font-size: 13px;
+  color: #e9cfe0;
+}

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Gulabjamun ✨</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="tree.css">
+  <link rel="stylesheet" href="cake.css">
+  <link rel="stylesheet" href="balloons.css">
+  <link rel="stylesheet" href="envelope.css">
+  <link rel="stylesheet" href="gallery.css">
+</head>
+
+<body>
+  <div class="stars" id="stars"></div>
+  <div class="hearts" id="hearts"></div>
+
+  <main class="app">
+    <div class="top">A little birthday universe ✦</div>
+
+    <!-- Screen 0: Welcome -->
+    <section class="screen active center" id="s0">
+      <div class="moon">☾</div>
+      <div class="eyebrow">A tiny surprise for</div>
+      <h1 class="title">Gulabjamun<span> ✨</span></h1>
+      <p class="subtitle">
+        Some people deserve more than just a birthday wish.<br>
+        So here's a little world made just for you.
+      </p>
+      <button class="btn" onclick="go(1)">Open your surprise ♡</button>
+    </section>
+
+    <!-- Screen 1: Birthday greeting -->
+    <section class="screen center" id="s1">
+      <div class="eyebrow">First things first</div>
+      <div class="cake">🎂</div>
+      <h1 class="title">Happy Birthday,<br><span>Gulabjamun!</span></h1>
+      <p class="subtitle">
+        Make a wish, close your eyes for a moment,<br>
+        and let the magic begin.
+      </p>
+      <button class="btn" onclick="go('tree')">See what's next →</button>
+    </section>
+
+    <!-- Screen 2: Memories -->
+    <section class="screen center" id="s2">
+      <h2 class="title" style="font-size: 28px">A walk down <span>memory lane</span></h2>
+      <p class="subtitle">Swipe through 📸</p>
+
+      <div class="gallery">
+        <div class="gallery-track" id="track">
+          <figure class="polaroid">
+            <img src="p1.jpeg" alt="Memory 1">
+            <figcaption>A favourite moment 💖</figcaption>
+          </figure>
+          <figure class="polaroid">
+            <img src="p2.jpeg" alt="Memory 2">
+            <figcaption>A moment to remember ✨</figcaption>
+          </figure>
+          <figure class="polaroid">
+            <img src="p3.jpeg" alt="Memory 3">
+            <figcaption>Smiles worth keeping 😊</figcaption>
+          </figure>
+          <figure class="polaroid">
+            <img src="p4.jpeg" alt="Memory 4">
+            <figcaption>More memories to come 🌷</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="dots" id="dots"></div>
+      <button class="btn" id="gallerynext" onclick="go(4)">Keep going ✨</button>
+    </section>
+
+    <!-- New screen: Heart tree -->
+    <section class="screen tree-screen" id="stree">
+      <canvas></canvas>
+      <div class="tree-text">
+        <p class="reveal" id="treekicker">It's officially your day</p>
+        <h2 id="treename"></h2>
+        <p class="reveal" id="treeline">and just like that, you're one year more wonderful ✨</p>
+        <button class="tree-hint reveal">Tap anywhere to continue</button>
+      </div>
+    </section>
+
+    <!-- New screen: Cake -->
+    <section class="screen cake-screen" id="scake">
+      <canvas></canvas>
+      <p class="cake-heading">First things first 🎂</p>
+      <div class="cake-words">
+        <p class="cake-wish"></p>
+        <button class="cake-status">Baking something sweet…</button>
+      </div>
+    </section>
+
+    <!-- New screen: Balloons -->
+    <section class="screen balloon-screen" id="sballoons">
+      <h2>Pop the balloons 🎈</h2>
+      <p class="subtitle">Each one holds a reason you're loved. Pop them all!</p>
+      <div class="balloon-sky"></div>
+      <div class="reason-list" aria-live="polite"></div>
+      <div class="balloon-end">
+        <p>…and a thousand more reasons 💛</p>
+        <button class="btn" onclick="go(3)">Keep going 💛</button>
+      </div>
+    </section>
+
+    <!-- Screen 3: Letter -->
+    <section class="screen sealed" id="s3">
+      <div class="envelope-wrap">
+        <button class="envelope" aria-label="Open the letter">
+          <span class="envelope-front"></span>
+          <span class="envelope-flap"></span>
+          <span class="envelope-seal">♥</span>
+        </button>
+        <p class="subtitle">A letter for you.<br>Tap the envelope to open it.</p>
+      </div>
+
+      <div class="card">
+        <div class="eyebrow" style="color: #b36d9c">A little letter</div>
+        <h2>Dear Gulabjamun,</h2>
+        <p>
+          On your birthday, I hope life gives you a thousand reasons to smile. May the coming year
+          bring you beautiful surprises, peaceful days, exciting adventures, and people who make
+          you feel truly special.
+        </p>
+        <p>
+          Never forget how wonderfully you make the world a little brighter just by being in it.
+          Keep dreaming big, laughing often, and being your lovely self.
+        </p>
+        <p>
+          Here's to new memories, happy moments, and a year that's as beautiful as your smile.
+        </p>
+        <p style="text-align: right; font-family: 'Playfair Display', serif">With love, ♡</p>
+      </div>
+      <div class="center">
+        <button class="btn" onclick="go(2)">Let's take a little walk →</button>
+      </div>
+    </section>
+
+    <!-- Screen 4: Make a wish -->
+    <section class="screen center" id="s4">
+      <div class="eyebrow">A little wish for you</div>
+      <h1 class="title">Make a wish,<br><span>Gulabjamun ♡</span></h1>
+      <p class="subtitle">Tap the heart and send your wish into the universe.</p>
+      <div class="heart-area">
+        <button class="big-heart" onclick="wish()" aria-label="Make a wish">💗</button>
+      </div>
+      <p class="note" id="wishnote">Your wish is waiting ✨</p>
+      <button class="btn" onclick="go(5)">Finish the surprise</button>
+    </section>
+
+    <!-- Screen 5: Finale -->
+    <section class="screen center" id="s5">
+      <div class="eyebrow">Today is all about you</div>
+      <div class="cake">🎉</div>
+      <h1 class="finale">HAPPY<br>BIRTHDAY</h1>
+      <h2 class="title" style="font-size: 38px"><span>Gulabjamun!</span></h2>
+      <p class="subtitle">
+        May your life be filled with love, laughter,<br>
+        little miracles, and endless happiness.
+      </p>
+      <button class="btn" onclick="restart()">Replay your surprise ↺</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+  <script src="envelope.js"></script>
+  <script src="tree.js"></script>
+  <script src="cake.js"></script>
+  <script src="balloons.js"></script>
+</body>
+
+</html>
