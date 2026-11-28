@@ -7,9 +7,9 @@
 
   // Change these to your own reasons. One balloon is made for each line.
   const reasons = [
-    'Your smile can turn a dull day around 😊',
-    'You notice the small things others miss 🌷',
-    'You make people feel heard 💬',
+    'When I see your face and think how beautiful a girl can be 😳',
+    'You are the happiest version of mine ❤️',
+    'I fall in love with you harder day by day 🥹',
     'Ordinary moments are more fun with you ✨',
     'The world is a little warmer with you in it 💖'
   ];
